@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peko Sarshu | Vishesh Singh, Security Research</title>
+<meta name="description" content="Portfolio of Vishesh Singh (Peko Sarshu): cybersecurity, digital forensics, OSINT and security tools.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060910;--s:#0a101a;--c:#101925;--a:#168bff;--b:#00d4ff;--t:#f3f6fc;--m:#8995a5;--l:#168bff33;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:radial-gradient(900px 500px at 80% 0,#168bff1f,transparent),var(--bg);color:var(--t);font:16px/1.65 'Space Grotesk',sans-serif}
+a{color:var(--b);text-decoration:none}:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:#060910ee;border-bottom:1px solid var(--l)}
+nav div{display:flex;gap:18px;font-size:14px;align-items:center}nav div a{color:var(--t)}#menu{display:none}
+section,header,footer{max-width:1180px;margin:auto;padding:72px 5%}
+header{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;min-height:88vh}
+h1{font-size:clamp(3rem,7vw,5.6rem);line-height:.95;letter-spacing:-.04em}h2{font-size:2.1rem;letter-spacing:-.02em;margin-bottom:24px}
+.alias{font:700 1.1rem var(--mono);color:var(--b);margin:14px 0}p{color:var(--m);max-width:68ch;margin-bottom:12px}.lead{font-size:1.35rem;color:var(--t)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn,button{font:500 14px 'Space Grotesk',sans-serif;padding:9px 16px;border:1px solid var(--l);border-radius:7px;background:var(--c);color:var(--t);cursor:pointer}
+.btn.p{background:var(--a);color:#00101f}
+.term{background:var(--s);border:1px solid var(--l);border-radius:12px;font:13px/1.6 var(--mono);box-shadow:0 0 50px #168bff1a;min-width:0}
+.bar{padding:10px 14px;border-bottom:1px solid var(--l);color:var(--m)}.bar i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2b3a50;margin-right:6px}
+#out{height:340px;overflow:auto;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}.pr{color:var(--b)}
+#f{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--l)}#in{flex:1;min-width:0;background:none;border:0;color:var(--t);font:14px var(--mono);caret-color:var(--b)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:10px;padding:20px;min-width:0}.card h3{margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;border:1px solid var(--l);border-radius:5px;padding:2px 8px}
+.viz{height:70px;margin-bottom:12px;border-radius:6px;background:var(--s);font:700 13px var(--mono);color:var(--b);display:grid;place-items:center}
+#gw{border:1px solid var(--l);border-radius:12px;background:var(--s);margin-bottom:20px}
+#g{width:100%;height:640px;touch-action:none;cursor:grab}
+line{stroke:#168bff55;stroke-dasharray:4 7;animation:flow 2s linear infinite}@keyframes flow{to{stroke-dashoffset:-22}}
+.n{cursor:pointer}.n circle{fill:var(--c);stroke:var(--a);stroke-width:2;filter:drop-shadow(0 0 5px #168bff)}.n text{fill:var(--t);font-size:13px;text-anchor:middle}
+.dim{opacity:.12}line.hot{stroke:var(--b);stroke-width:2}
+#gi{font:13px var(--mono);color:var(--b);padding:10px 14px}
+ul{padding-left:18px;color:var(--m)}footer{border-top:1px solid var(--l)}
+#cur,.tr{position:fixed;left:0;top:0;pointer-events:none;z-index:9;display:none;color:var(--b);text-shadow:0 0 8px var(--a);font:700 20px var(--mono)}
+#cur b{animation:bl 1s steps(1) infinite}#cur.h{font-size:27px}@keyframes bl{50%{opacity:.25}}
+.fx,.fx a,.fx button,.fx .n,.fx #g{cursor:none}.fx #cur,.fx .tr{display:block}
+@media(max-width:850px){header{grid-template-columns:minmax(0,1fr)}#menu{display:block}nav div{display:none;position:absolute;top:100%;left:0;right:0;background:var(--s);flex-direction:column;padding:18px}nav div.open{display:flex}#gw{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.go{position:relative;transition:transform .2s,border-color .2s,box-shadow .2s}.go:hover,.go:focus-within{transform:translateY(-4px);border-color:var(--b);box-shadow:0 0 24px #168bff55}
+.hit{position:absolute;inset:0;border-radius:10px;z-index:1}#stage{position:relative;overflow:hidden}#globe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#00d4ff;opacity:.28;filter:drop-shadow(0 0 6px #00d4ff)}
+#g{position:relative;display:block;height:760px}.n text{paint-order:stroke;stroke:#060910;stroke-width:4px}
+</style></head><body><canvas id="bg" aria-hidden="true"></canvas>
+<nav><a href="#home"><b>PEKO SARSHU // SECURITY RESEARCH</b></a><button id="menu" aria-expanded="false">Menu</button><div id="links"></div></nav>
+<header id="home"><div><h1>VISHESH<br>SINGH</h1><div class="alias">PEKO SARSHU</div>
+<p class="lead">Exploring Systems. Understanding Security. Building Tools.</p>
+<p>Cybersecurity Researcher, Security Enthusiast and Developer. I am a cybersecurity-focused developer with interests in penetration testing, red teaming, digital forensics, cyber crime investigation, network security, OSINT, and security tool development.</p>
+<div class="row"><a class="btn p cv">Download CV</a><a class="btn" href="#projects">Explore My Work</a></div><div class="row soc"></div></div>
+<div class="term"><div class="bar"><i></i><i></i><i></i> peko@security:~</div><div id="out" aria-live="polite"></div>
+<form id="f"><label class="pr" for="in">$</label><input id="in" placeholder="type help" autocomplete="off" autocapitalize="off" spellcheck="false"></form></div></header>
+<section id="about"><h2>About me</h2><p>I am Vishesh Singh, also known as Peko Sarshu. My technical interests span cybersecurity, offensive security, red teaming, digital forensics, cyber crime investigation, network security, OSINT, and software development.</p><p>I enjoy exploring security concepts, working with practical labs, capturing and analyzing network traffic, investigating digital information, and building Python-based cybersecurity tools.</p><p>My goal is to continuously develop my technical capabilities and contribute to the cybersecurity industry through practical learning, research, and development.</p></section>
+<section id="skills"><h2>Skills</h2><div id="gw"><div class="row" style="padding:0 14px"><button data-z=".8">Zoom in</button><button data-z="1.25">Zoom out</button><button data-z="0">Reset</button></div><div id="stage"><svg id="globe" viewBox="-110 -110 220 220" aria-hidden="true"></svg><svg id="g" role="img" aria-label="Skill relationship graph; the same skills are listed below"></svg></div><div id="gi">Click a node to zoom in. Click empty space to zoom out. Drag to pan.</div></div><div class="grid" id="sk"></div></section>
+<section id="projects"><h2>Projects</h2><div class="grid" id="pj"></div></section>
+<section id="training"><h2>Training grounds</h2><div class="grid">
+<div class="card go"><h3>TryHackMe</h3><p>Username: pekosarshu. Snapshot from May 2026, not live: 109 rooms completed, 10 badges.</p><a class="hit" href="https://tryhackme.com/p/pekosarshu" target="_blank" rel="noopener" aria-label="TryHackMe"></a></div>
+<div class="card go"><h3>Hack The Box</h3><p>Hands-on lab practice.</p><a class="hit" href="https://profile.hackthebox.com/profile/019c5206-ccff-714b-a353-69f42eb68bc1?utm_medium=copy_url" target="_blank" rel="noopener" aria-label="Hack The Box"></a></div>
+<div class="card go"><h3>picoCTF</h3><p>Capture-the-flag practice.</p><a class="hit" href="https://picoctf.org" target="_blank" rel="noopener" aria-label="picoCTF"></a></div>
+<div class="card go"><h3>HackerOne</h3><p>Bug bounty learning.</p><a class="hit" href="https://hackerone.com" target="_blank" rel="noopener" aria-label="HackerOne"></a></div>
+</div></section>
+<section id="certifications"><h2>Certifications and courses</h2><p>Course completions and learning, listed by provider.</p><div class="grid" id="ce"></div></section>
+<section id="education"><h2>Education</h2><div class="card"><h3>BCA, 2023–2026</h3><p>Tecnia Institute of Advanced Studies<br>Guru Gobind Singh Indraprastha University (GGSIPU)</p></div></section>
+<footer id="contact"><h2>Contact</h2><p>Email: <a href="mailto:vs21982006@gmail.com">vs21982006@gmail.com</a></p><div class="row"><a class="btn p cv">Download CV</a></div><div class="row soc"></div></footer>
+<div id="cur" aria-hidden="true">$<b>_</b></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),E=(h,c)=>h.insertAdjacentHTML('beforeend',c);
+const HTB='https://profile.hackthebox.com/profile/019c5206-ccff-714b-a353-69f42eb68bc1?utm_medium=copy_url',GH='https://github.com/p3k0h4ck3r';
+const soc={GitHub:GH,Instagram:'https://www.instagram.com/pekopekoboy5','Hack The Box':HTB,TryHackMe:'https://tryhackme.com/p/pekosarshu'};
+const skills={Programming:'Python,C,C++,Java,JavaScript,PHP','Web Development':'HTML,CSS',Databases:'MySQL,MongoDB,SQL','Offensive Security':'VAPT,Penetration Testing,Red Teaming,Web App Security,SQL Injection,Bug Bounty,Vulnerability Assessment,Reconnaissance,Attack Surface Analysis','Network Security':'Nmap,Network Reconnaissance,Network Enumeration,Packet Capturing,Traffic Analysis,GSMTAP Capture,SIP Capture,Protocol Analysis','Digital Forensics':'Cyber Forensics,Cyber Crime Investigation,Digital Evidence Analysis,Email Forensics,Metadata Extraction,PDF Metadata Analysis',OSINT:'OSINT Fundamentals,Google Dorking,Username Investigation,IP Info Gathering,Public Info Discovery,Data Breach Investigation Concepts','Security Tools':'Kali Linux,Burp Suite,Nmap,Wireshark,Metasploitable,OWASP Juice Shop,TryHackMe,Hack The Box,picoCTF,HackerOne,Git,GitHub'};
+for(const s of ['Home','About','Skills','Projects','Training Grounds','Certifications','Education','Contact'])E($('#links'),`<a href="#${s.split(' ')[0].toLowerCase()}">${s}</a>`);
+E($('#links'),'<a class="btn cv">Download CV</a>');
+$$('.cv').forEach(a=>{a.href='public/assets/Vishesh_Singh_CV.pdf';a.download='Vishesh_Singh_CV.pdf'});
+$$('.soc').forEach(d=>{for(const k in soc)E(d,`<a class="btn" href="${soc[k]}" target="_blank" rel="noopener">${k}</a>`)});
+$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#links').classList.toggle('open'));
+$('#links').onclick=()=>{$('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)};
+for(const k in skills)E($('#sk'),`<div class="card"><h3>${k}</h3><div class="tags">${skills[k].split(',').map(x=>`<span>${x}</span>`).join('')}</div></div>`);
+const pj=[['Master-Dorker',GH,'Code and notes on my GitHub.'],['PekoExif','https://github.com/P3k0h4ck3r/peko-exif','Code and documentation in the repository.'],['IPInfoTracer','https://github.com/P3k0h4ck3r/ipinfotracer','Code and documentation in the repository.'],['BreacherInfo','https://github.com/P3k0h4ck3r/breacherinfo','Code and documentation in the repository.'],['AINA','','In Development. AI Network Monitoring & Port Management Tool. Planned: Python, FastAPI, psutil, netstat / ss, AI / LLM integration.']];
+for(const[n,u,d]of pj)E($('#pj'),`<div class="card go"><div class="viz">~/${n.toLowerCase()}</div><h3>${n}</h3><p>${d}</p><a class="hit" href="${u||GH}" target="_blank" rel="noopener" aria-label="${n}"></a></div>`);
+const ce={'EC-Council':['Beginning Oracle WebLogic for Administrators','Configure Juniper SRX Router Using J-Web','Cybersecurity for Small and Medium Size Business','Introduction to Dark Web, Anonymity and Cryptocurrency','Jira Agile Project Management','Jira Administration','Jira Agile','Make In-house Hacking and Pentesting Lab','SQL Injection Attacks'],'Microsoft Learn':['Azure Fundamentals: Describe Cloud Concepts','Security, Compliance, and Identity Fundamentals','Describe Identity Concepts','Describe Services and Identity Types of Azure AD','Describe Security and Compliance Concepts and Methodologies'],Other:['Simplilearn SkillUp: Artificial Intelligence Beginners Guide','Massmatic Cyber Forensics: HTML','Massmatic Cyber Forensics: CSS','Massmatic Cyber Forensics: Cyber Security & IT Basics','Email Forensics learning']};
+for(const k in ce)E($('#ce'),`<div class="card"><h3>${k}</h3><ul>${ce[k].map(x=>`<li>${x}</li>`).join('')}</ul></div>`);
+/* terminal */
+const out=$('#out'),who='Vishesh Singh\nAlias: Peko Sarshu\nFocus: Cybersecurity | Security Research | Development';
+const print=(t,c='')=>{const d=document.createElement('div');d.className=c;d.textContent=t;out.append(d);out.scrollTop=out.scrollHeight;return d};
+const go=id=>{$('#'+id).scrollIntoView();return 'Opening '+id+'...'},open_=u=>{window.open(u,'_blank','noopener');return u};
+const cmd={help:()=>Object.keys(cmd).join('  '),whoami:()=>who,about:()=>go('about'),skills:()=>go('skills'),projects:()=>go('projects'),certifications:()=>go('certifications'),education:()=>go('education'),htb:()=>open_(HTB),thm:()=>open_(soc.TryHackMe),github:()=>open_(GH),instagram:()=>open_(soc.Instagram),clear:()=>{out.textContent='';return ''}};
+$('#f').onsubmit=e=>{e.preventDefault();const v=$('#in').value.trim().toLowerCase();$('#in').value='';if(!v)return;print('peko@security:~$ '+v,'pr');const r=Object.hasOwn(cmd,v)?cmd[v]():'Command not found. Type help.';if(r)print(r)};
+(async()=>{const still=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=m=>new Promise(r=>setTimeout(r,still?0:m));
+for(const[c,o]of[['whoami',who],['cat interests.txt','Penetration Testing\nRed Teaming\nDigital Forensics\nCyber Crime Investigation\nNetwork Traffic Analysis\nOSINT\nSecurity Tool Development'],['ls projects/',pj.map(p=>p[0]).join('\n')]]){const l=print('peko@security:~$ ','pr');for(const ch of c){l.textContent+=ch;await wait(60)}await wait(250);print(o)}})();
+/* graph */
+const g=$('#g'),NS='http://www.w3.org/2000/svg',nodes=[],edges=[],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(t,a,h=g)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);h.append(e);return e};
+/*L1*/
+function node(name,cat,x,y,r,p){const n={name,cat,x,y,r,p,w:Math.max(r*2,name.length*7.6)+22,h:r*2+36,f:nodes.length};nodes.push(n);return n}
+const root=node('PEKO SARSHU','',0,0,34);
+Object.entries(skills).forEach(([k,v],i)=>{const a=i*Math.PI/4,c=node(k,k,Math.cos(a)*620,Math.sin(a)*480,22,root),s=v.split(',');
+s.forEach((x,j)=>{const t=j/s.length*Math.PI*2,R=j%2?1.35:1;node(x,k,c.x+Math.cos(t)*190*R,c.y+Math.sin(t)*130*R,8,c)})});
+for(let it=0,hit=true;hit&&it<2000;it++){hit=false;for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const m=nodes[i],n=nodes[j],ox=(m.w+n.w)/2-Math.abs(n.x-m.x),oy=(m.h+n.h)/2-Math.abs(n.y-m.y);
+if(ox>0&&oy>0){hit=true;const ax=ox<oy?'x':'y',d=(Math.min(ox,oy)/2+.5)*(n[ax]<m[ax]?-1:1);if(i)m[ax]-=d;n[ax]+=i?d:2*d}}}
+/*L2*/
+const box=l=>{const x=Math.min(...l.map(n=>n.x-n.w/2))-20,y=Math.min(...l.map(n=>n.y-n.h/2))-20;return[x,y,Math.max(...l.map(n=>n.x+n.w/2))+20-x,Math.max(...l.map(n=>n.y+n.h/2))+20-y]};
+const home=box(nodes);let vb=[...home],to=[...home],locked=null,d=null,moved=false;
+nodes.forEach(n=>{if(n.p)edges.push({l:el('line',{}),a:n.p,b:n})});
+const light=n=>{const all=!n||n===root,cat=n&&n.p===root;nodes.forEach(m=>m.el.classList.toggle('dim',!(all||m===root||(cat?m.cat===n.cat:m===n||m===n.p))));
+edges.forEach(e=>{const h=!all&&(cat?e.b.cat===n.cat:e.b===n||e.b===n.p);e.l.classList.toggle('hot',h);e.l.classList.toggle('dim',!all&&!h)})};
+const focus=n=>{locked=!n||n===root||n===locked?null:n;light(locked);
+to=!locked?[...home]:locked.p===root?box(nodes.filter(m=>m.cat===n.cat)):[n.x-230,n.y-160,460,320];
+$('#gi').textContent=locked?n.name+(n.cat!==n.name?' / '+n.cat:''):'Click a node to zoom in. Drag to pan.'};
+nodes.forEach(n=>{const q=el('g',{class:'n',tabindex:0});q.innerHTML=`<circle r="${n.r}"/><text y="${n.r+17}">${n.name}</text><title>${n.name}${n.cat?' ('+n.cat+')':''}</title>`;n.el=q;
+q.onpointerenter=q.onfocus=()=>light(n);q.onpointerleave=q.onblur=()=>light(locked);
+q.onclick=e=>{e.stopPropagation();if(!moved)focus(n)};q.onkeydown=e=>{if(e.key==='Enter')focus(n)}});
+g.onclick=()=>{if(!moved)focus(null)};
+g.onpointerdown=e=>{d=[e.clientX,e.clientY];moved=false};addEventListener('pointerup',()=>d=null);
+g.onpointermove=e=>{if(!d)return;const dx=e.clientX-d[0],dy=e.clientY-d[1];if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;
+const k=Math.max(vb[2]/g.clientWidth,vb[3]/g.clientHeight);vb[0]-=dx*k;vb[1]-=dy*k;to=[...vb];d=[e.clientX,e.clientY]};
+$$('[data-z]').forEach(b=>b.onclick=()=>{const z=+b.dataset.z;if(!z){locked=null;focus(null)}else to=[to[0]+to[2]*(1-z)/2,to[1]+to[3]*(1-z)/2,to[2]*z,to[3]*z]});
+const gl=$('#globe');el('circle',{r:100},gl);
+for(const y of[-70,-35,0,35,70]){const rx=Math.sqrt(1e4-y*y);el('ellipse',{cy:y,rx,ry:rx*.18,'stroke-width':.5},gl)}
+const mer=[0,1,2,3,4,5].map(()=>el('ellipse',{ry:100,'stroke-width':.5},gl));
+(function tick(t){const s=still?0:t/1000;
+vb=vb.map((v,i)=>v+(to[i]-v)*(still?1:.08));g.setAttribute('viewBox',vb.join(' '));
+nodes.forEach(n=>{n.cx=n.x+(still?0:Math.sin(s*.9+n.f)*5);n.cy=n.y+(still?0:Math.cos(s*.7+n.f*2)*5);n.el.setAttribute('transform',`translate(${n.cx} ${n.cy})`)});
+edges.forEach(({l,a,b})=>{l.setAttribute('x1',a.cx);l.setAttribute('y1',a.cy);l.setAttribute('x2',b.cx);l.setAttribute('y2',b.cy)});
+mer.forEach((m,i)=>m.setAttribute('rx',Math.abs(Math.sin(s*.25+i*Math.PI/6))*100));
+requestAnimationFrame(tick)})(0);
+/* cursor */
+if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+const c=$('#cur'),tr=[...Array(4)].map((_,i)=>{const t=c.cloneNode();t.removeAttribute('id');t.className='tr';t.textContent='·';t.style.opacity=.5-i*.11;document.body.append(t);return{t,x:-99,y:-99}});
+let m={x:-99,y:-99},p={x:-99,y:-99};
+addEventListener('pointermove',e=>{m={x:e.clientX,y:e.clientY};document.documentElement.classList.add('fx');c.classList.toggle('h',!!e.target.closest('a,button,.n'))});
+(function loop(){p.x+=(m.x-p.x)*.35;p.y+=(m.y-p.y)*.35;c.style.transform=`translate(${p.x-4}px,${p.y-10}px)`;let q=p;for(const s of tr){s.x+=(q.x-s.x)*.3;s.y+=(q.y-s.y)*.3;s.t.style.transform=`translate(${s.x}px,${s.y}px)`;q=s}requestAnimationFrame(loop)})()}
+/* background network */
+const bg=$('#bg'),x=bg.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,P=[],M=null;
+const size=()=>{const k=devicePixelRatio||1;W=innerWidth;H=innerHeight;bg.width=W*k;bg.height=H*k;x.setTransform(k,0,0,k,0,0);
+P=[...Array(Math.min(130,W*H/11000|0))].map(()=>({x:Math.random()*W,y:Math.random()*H,u:Math.random()-.5,v:Math.random()-.5}));if(calm)draw()};
+const seg=(a,b,o,c)=>{x.strokeStyle=`rgba(${c},${o})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()};
+function draw(){x.clearRect(0,0,W,H);P.forEach((p,i)=>{
+if(!calm){p.x+=p.u;p.y+=p.v;if(p.x<0||p.x>W)p.u*=-1;if(p.y<0||p.y>H)p.v*=-1}
+if(M){const dx=M.x-p.x,dy=M.y-p.y,d=Math.hypot(dx,dy);if(d<190){if(d>45){p.x+=dx*.012;p.y+=dy*.012}seg(p,M,(1-d/190)*.8,'0,212,255')}}
+p.x=Math.max(0,Math.min(W,p.x));p.y=Math.max(0,Math.min(H,p.y));
+for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120)seg(p,q,(1-d/120)*.3,'22,139,255')}
+x.fillStyle='#168bffaa';x.beginPath();x.arc(p.x,p.y,1.8,0,7);x.fill()})}
+addEventListener('resize',size);
+if(!calm){addEventListener('pointermove',e=>M={x:e.clientX,y:e.clientY});addEventListener('pointerup',e=>{if(e.pointerType!='mouse')M=null});addEventListener('pointercancel',()=>M=null);document.documentElement.addEventListener('pointerleave',()=>M=null)}
+size();if(!calm)(function f(){draw();requestAnimationFrame(f)})();
+</script></body></html>
